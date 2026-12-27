@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+cd /var/user
+export PORT="${PORT:-9000}"
+for node_bin in /var/lang/node20.19/bin/node /var/lang/node20/bin/node /var/lang/node22.21/bin/node /var/lang/node22/bin/node "$(command -v node 2>/dev/null || true)"; do
+  if [ -n "$node_bin" ] && [ -x "$node_bin" ]; then
+    exec "$node_bin" /var/user/server.js
+  fi
+done
+echo "ERROR: node binary not found" >&2
+exit 1

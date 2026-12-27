@@ -1,0 +1,11 @@
+services:
+  mevc-backend:
+    build:
+      context: ..
+      dockerfile: node/Dockerfile
+    container_name: mevc-backend
+    restart: unless-stopped
+    ports:
+      - "9000:9000"
+    env_file:
+      - .env

@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "MEVC · 跨平台邮箱验证码聚合",
+  "version": "2.0.0",
+  "description": "Multi-Email Verification Code — Ant Design 5 风格跨平台邮箱验证码聚合插件，支持 Gmail、QQ、网易灵犀/163/126、Outlook 等，内置智能定向检测、增量缓存与一键复制。",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "MEVC 邮箱验证码聚合",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "options_page": "options.html",
+  "permissions": [
+    "storage",
+    "alarms",
+    "clipboardWrite"
+  ],
+  "host_permissions": [
+    "https://*/*",
+    "http://localhost/*",
+    "http://127.0.0.1/*"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "mevc-backends",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Shared core and multi-runtime adapters (Tencent Cloud SCF, Cloudflare Workers, Node.js) for MEVC",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node node/server.js",
+    "test": "node --test test/*.test.js",
+    "package:scf": "bash tencent-scf/package-scf.sh"
+  },
+  "dependencies": {
+    "imapflow": "^2.15.2",
+    "postal-mime": "^4.3.1"
+  }
+}

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MEVC 设置 · 后端服务与邮箱管理</title>
+  <script src="shared/theme-boot.js"></script>
+  <link rel="stylesheet" href="shared/antd-tokens.css" />
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="page-header">
+      <div class="brand">
+        <div class="brand-logo">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <rect x="2.5" y="4.5" width="19" height="15" rx="3" stroke="currentColor" stroke-width="2" />
+            <path d="M4 7l8 5.5L20 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <div>
+          <div class="title-row">
+            <h1>MEVC 设置</h1>
+            <span class="ant-tag-info">Multi-Email Verification Code</span>
+          </div>
+          <p>支持腾讯云 SCF、Cloudflare Worker 与通用 Node.js / Docker 后端，聚合多平台邮箱验证码</p>
+        </div>
+      </div>
+
+      <div class="ant-segmented" id="themeSegmented" role="radiogroup" aria-label="外观主题">
+        <button type="button" class="seg-item" data-theme-val="system">跟随系统</button>
+        <button type="button" class="seg-item" data-theme-val="light">浅色</button>
+        <button type="button" class="seg-item" data-theme-val="dark">深色</button>
+      </div>
+    </header>
+
+    <!-- Section 1: Backend Connection -->
+    <section class="ant-card">
+      <div class="ant-card-head">
+        <div>
+          <h2>1. 后端服务连接</h2>
+          <p class="hint">可自由切换腾讯云函数 (SCF)、Cloudflare Worker 或自建 Node.js / Docker 后端，三端接口完全兼容。</p>
+        </div>
+      </div>
+
+      <div class="ant-card-body">
+        <div class="ant-segmented full" id="backendSegmented" role="radiogroup" aria-label="后端类型">
+          <button type="button" class="seg-item active" data-backend="tencent-scf">腾讯云 SCF</button>
+          <button type="button" class="seg-item" data-backend="cloudflare-worker">Cloudflare Worker</button>
+          <button type="button" class="seg-item" data-backend="node">通用 Node.js / Docker</button>
+        </div>
+
+        <div id="backendHint" class="ant-alert ant-alert-info"></div>
+
+        <div class="form-grid">
+          <div class="field span-2">
+            <label for="endpointUrl">后端服务 URL</label>
+            <input id="endpointUrl" type="url" placeholder="https://xxxx.ap-hongkong.tencentscf.com" />
+          </div>
+
+          <div class="field span-2">
+            <label for="apiToken">访问令牌（对应后端环境变量 <code>API_SECRET</code>）</label>
+            <div class="input-with-btn">
+              <input id="apiToken" type="password" placeholder="与后端环境变量 API_SECRET 保持一致" />
+              <button id="toggleTokenBtn" type="button" class="ant-btn-default">显示</button>
+            </div>
+          </div>
+
+          <div class="field span-2">
+            <label class="ant-checkbox-wrapper">
+              <input id="useEnvAccounts" type="checkbox" />
+              <span>同时拉取后端环境变量 <code>MAIL_ACCOUNTS_JSON</code> 预置的邮箱账号</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="ant-card-footer">
+        <div id="scfTestResult" class="status-text"></div>
+        <div class="btn-group">
+          <button id="testScfBtn" type="button" class="ant-btn-default">测试连接</button>
+          <button id="saveScfBtn" type="button" class="ant-btn-primary">保存连接配置</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Email Accounts -->
+    <section class="ant-card">
+      <div class="ant-card-head">
+        <div>
+          <h2>2. 聚合邮箱账号管理</h2>
+          <p class="hint">邮箱授权码仅保存在当前浏览器本地 <code>chrome.storage.local</code>，请求后端时通过 HTTPS 传输，服务端不落盘。</p>
+        </div>
+      </div>
+
+      <div class="ant-card-body">
+        <div class="quick-add">
+          <span class="quick-add-label">快速添加</span>
+          <button type="button" class="preset-btn" data-preset="gmail">+ Gmail</button>
+          <button type="button" class="preset-btn" data-preset="qq">+ QQ 邮箱</button>
+          <button type="button" class="preset-btn" data-preset="netease163">+ 网易 163</button>
+          <button type="button" class="preset-btn" data-preset="neteaseLingxi">+ 网易灵犀</button>
+          <button type="button" class="preset-btn" data-preset="netease126">+ 网易 126</button>
+          <button type="button" class="preset-btn" data-preset="outlook">+ Outlook</button>
+          <button type="button" class="preset-btn" data-preset="icloud">+ iCloud</button>
+          <button type="button" class="preset-btn" data-preset="custom">+ 自定义 IMAP</button>
+        </div>
+
+        <div id="accountList" class="account-list"></div>
+
+        <!-- Inline Add/Edit Account Editor -->
+        <div id="accountEditor" class="editor hidden">
+          <div class="editor-header">
+            <h3 id="editorTitle">添加邮箱账号</h3>
+            <button id="cancelEditBtn" type="button" class="ant-btn-link">取消</button>
+          </div>
+
+          <div id="providerHelp" class="ant-alert ant-alert-info"></div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="accProvider">邮箱平台</label>
+              <select id="accProvider"></select>
+            </div>
+
+            <div class="field">
+              <label for="accLabel">显示别名</label>
+              <input id="accLabel" type="text" placeholder="例如：主号 Gmail / 常用 QQ" />
+            </div>
+
+            <div class="field">
+              <label for="accEmail">邮箱地址</label>
+              <input id="accEmail" type="email" placeholder="you@example.com" />
+            </div>
+
+            <div class="field">
+              <label for="accPassword">授权码 / 应用专用密码</label>
+              <input id="accPassword" type="password" placeholder="填写 IMAP 授权码或应用专用密码" />
+            </div>
+
+            <div class="field">
+              <label for="accHost">IMAP 服务器</label>
+              <input id="accHost" type="text" placeholder="imap.gmail.com" />
+            </div>
+
+            <div class="field field-inline">
+              <div>
+                <label for="accPort">端口</label>
+                <input id="accPort" type="number" value="993" />
+              </div>
+              <div>
+                <label for="accMailbox">文件夹</label>
+                <input id="accMailbox" type="text" value="INBOX" />
+              </div>
+            </div>
+
+            <div class="field span-2">
+              <label class="ant-checkbox-wrapper">
+                <input id="accSecure" type="checkbox" checked />
+                <span>启用 SSL/TLS 加密（推荐，端口 993）</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="editor-footer">
+            <div id="accountTestResult" class="status-text"></div>
+            <div class="btn-group">
+              <button id="testEditorAccountBtn" type="button" class="ant-btn-default">测试 IMAP 登录</button>
+              <button id="saveAccountBtn" type="button" class="ant-btn-primary">保存邮箱</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Smart Detection, Cache & Sync -->
+    <section class="ant-card">
+      <div class="ant-card-head">
+        <div>
+          <h2>3. 智能检测、缓存与同步偏好</h2>
+          <p class="hint">按需定向单邮箱轮询与三层缓存策略，兼顾低延迟与极低资源消耗。</p>
+        </div>
+      </div>
+
+      <div class="ant-card-body">
+        <div class="form-grid">
+          <div class="field span-2">
+            <label class="ant-checkbox-wrapper">
+              <input id="smartDetectEnabled" type="checkbox" checked />
+              <span><b>页面智能检测按需轮询（推荐）</b>：仅在网页出现验证码输入框、聚焦或点击「发送验证码」时轮询，并自动识别页面/输入的邮箱（含打码邮箱）定向查询对应邮箱</span>
+            </label>
+          </div>
+
+          <div class="field span-2">
+            <label class="ant-checkbox-wrapper">
+              <input id="smartNotifyToast" type="checkbox" checked />
+              <span>收到新验证码时，在当前网页右下角弹出轻提示（Shadow DOM 隔离，一键复制）</span>
+            </label>
+          </div>
+
+          <div class="field">
+            <label for="pollIntervalMinutes">后台无条件定时轮询频率</label>
+            <select id="pollIntervalMinutes">
+              <option value="0">关闭（推荐 · 仅智能检测或打开弹窗时拉取）</option>
+              <option value="0.5">每 30 秒</option>
+              <option value="1">每 1 分钟</option>
+              <option value="2">每 2 分钟</option>
+              <option value="5">每 5 分钟</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="lookbackMinutes">扫描最近邮件时间窗口</label>
+            <select id="lookbackMinutes">
+              <option value="15">最近 15 分钟</option>
+              <option value="30">最近 30 分钟（推荐）</option>
+              <option value="60">最近 60 分钟</option>
+              <option value="180">最近 3 小时</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="maxHistory">历史列表保留条数</label>
+            <select id="maxHistory">
+              <option value="30">30 条</option>
+              <option value="50">50 条（推荐）</option>
+              <option value="100">100 条</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="maxPerAccount">单邮箱单次最多检查最新邮件数</label>
+            <select id="maxPerAccount">
+              <option value="8">最新 8 封</option>
+              <option value="12">最新 12 封（推荐）</option>
+              <option value="20">最新 20 封</option>
+            </select>
+          </div>
+
+          <div class="field span-2">
+            <label class="ant-checkbox-wrapper">
+              <input id="autoRefreshOnOpen" type="checkbox" checked />
+              <span>打开弹窗时自动刷新（12 秒内自动命中本地缓存）</span>
+            </label>
+          </div>
+
+          <div class="field span-2">
+            <label class="ant-checkbox-wrapper">
+              <input id="autoCloseAfterCopy" type="checkbox" />
+              <span>点击复制验证码后自动关闭弹窗</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="ant-card-footer">
+        <div id="prefSaveResult" class="status-text"></div>
+        <div class="btn-group">
+          <button id="resetCacheBtn" type="button" class="ant-btn-default">重置增量缓存</button>
+          <button id="savePrefsBtn" type="button" class="ant-btn-primary">保存偏好设置</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="shared/providers.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

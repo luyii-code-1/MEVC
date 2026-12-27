@@ -1,0 +1,525 @@
+body {
+  background: var(--ant-color-bg-layout);
+  color: var(--ant-color-text);
+  font-family: var(--ant-font-family);
+  font-size: 14px;
+  line-height: 1.55;
+  padding: 28px 20px 64px;
+  -webkit-font-smoothing: antialiased;
+}
+
+code {
+  font-family: var(--ant-font-mono);
+  font-size: 12px;
+  padding: 1px 6px;
+  border-radius: var(--ant-border-radius-xs);
+  background: var(--ant-color-fill-secondary);
+  border: 1px solid var(--ant-color-border);
+  color: var(--ant-color-text);
+}
+
+.page {
+  max-width: 840px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Header */
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-logo {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--ant-border-radius-lg);
+  background: linear-gradient(135deg, #2f54eb 0%, #597ef7 100%);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(47, 84, 235, 0.28);
+  flex-shrink: 0;
+}
+
+.title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.page-header h1 {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.ant-tag-info {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--ant-border-radius-xs);
+  color: var(--ant-color-primary-text);
+  background: var(--ant-color-primary-bg);
+  border: 1px solid var(--ant-color-primary-border);
+}
+
+.page-header p {
+  font-size: 13px;
+  color: var(--ant-color-text-tertiary);
+  margin-top: 2px;
+}
+
+/* Ant Design Segmented Control */
+.ant-segmented {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  background: var(--ant-color-fill-secondary);
+  border: 1px solid var(--ant-color-border);
+  border-radius: var(--ant-border-radius);
+  gap: 2px;
+}
+
+.ant-segmented.full {
+  display: flex;
+  width: 100%;
+  margin-bottom: 14px;
+}
+
+.ant-segmented.full .seg-item {
+  flex: 1;
+}
+
+.seg-item {
+  height: 28px;
+  padding: 0 12px;
+  border: none;
+  border-radius: var(--ant-border-radius-sm);
+  background: transparent;
+  color: var(--ant-color-text-secondary);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  white-space: nowrap;
+}
+
+.seg-item:hover {
+  color: var(--ant-color-text);
+}
+
+.seg-item.active {
+  background: var(--ant-color-bg-container);
+  color: var(--ant-color-primary-text);
+  font-weight: 600;
+  box-shadow: var(--ant-shadow-card);
+}
+
+/* Ant Design Card */
+.ant-card {
+  background: var(--ant-color-bg-container);
+  border: 1px solid var(--ant-color-border);
+  border-radius: var(--ant-border-radius-lg);
+  box-shadow: var(--ant-shadow-card);
+  overflow: hidden;
+}
+
+.ant-card-head {
+  padding: 16px 22px 14px;
+  border-bottom: 1px solid var(--ant-color-border-secondary);
+}
+
+.ant-card-head h2 {
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--ant-color-text);
+  margin-bottom: 3px;
+}
+
+.hint {
+  font-size: 12.5px;
+  color: var(--ant-color-text-tertiary);
+}
+
+.ant-card-body {
+  padding: 18px 22px;
+}
+
+.ant-card-footer,
+.editor-footer {
+  padding: 12px 22px;
+  background: var(--ant-color-fill-alter);
+  border-top: 1px solid var(--ant-color-border-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.editor-footer {
+  margin: 16px -18px -16px;
+  border-radius: 0 0 var(--ant-border-radius) var(--ant-border-radius);
+}
+
+/* Ant Design Alert */
+.ant-alert {
+  padding: 10px 13px;
+  border-radius: var(--ant-border-radius-sm);
+  font-size: 12.5px;
+  line-height: 1.55;
+  margin-bottom: 14px;
+}
+
+.ant-alert-info {
+  background: var(--ant-color-info-bg);
+  border: 1px solid var(--ant-color-info-border);
+  color: var(--ant-color-text);
+}
+
+/* Form */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field.span-2 {
+  grid-column: span 2;
+}
+
+.field-inline {
+  display: grid;
+  grid-template-columns: 108px 1fr;
+  gap: 10px;
+}
+
+.field > label {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ant-color-text-secondary);
+}
+
+input[type="text"],
+input[type="url"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+select {
+  height: 36px;
+  padding: 0 11px;
+  border-radius: var(--ant-border-radius-sm);
+  border: 1px solid var(--ant-color-border);
+  background: var(--ant-color-bg-container);
+  color: var(--ant-color-text);
+  font-family: inherit;
+  font-size: 13.5px;
+  width: 100%;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input:hover,
+select:hover {
+  border-color: var(--ant-color-primary-hover);
+}
+
+input:focus,
+select:focus {
+  border-color: var(--ant-color-primary);
+  box-shadow: var(--ant-shadow-focus);
+}
+
+.input-with-btn {
+  display: flex;
+  gap: 8px;
+}
+
+.ant-checkbox-wrapper {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--ant-color-text);
+  cursor: pointer;
+  line-height: 1.5;
+}
+
+.ant-checkbox-wrapper input[type="checkbox"] {
+  margin-top: 3px;
+  width: 15px;
+  height: 15px;
+  accent-color: var(--ant-color-primary);
+  flex-shrink: 0;
+}
+
+/* Ant Design Buttons */
+.btn-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.ant-btn-primary,
+.ant-btn-default,
+.preset-btn {
+  height: 34px;
+  padding: 0 15px;
+  border-radius: var(--ant-border-radius-sm);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.15s cubic-bezier(0.645, 0.045, 0.355, 1);
+}
+
+.ant-btn-primary {
+  background: var(--ant-color-primary);
+  border-color: var(--ant-color-primary);
+  color: #ffffff;
+  box-shadow: var(--ant-shadow-btn-primary);
+}
+
+.ant-btn-primary:hover {
+  background: var(--ant-color-primary-hover);
+  border-color: var(--ant-color-primary-hover);
+}
+
+.ant-btn-primary:active {
+  background: var(--ant-color-primary-active);
+  border-color: var(--ant-color-primary-active);
+}
+
+.ant-btn-default,
+.preset-btn {
+  background: var(--ant-color-bg-container);
+  color: var(--ant-color-text);
+  border-color: var(--ant-color-border);
+}
+
+.ant-btn-default:hover,
+.preset-btn:hover {
+  color: var(--ant-color-primary-hover);
+  border-color: var(--ant-color-primary-hover);
+}
+
+.ant-btn-default:disabled,
+.ant-btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.ant-btn-link {
+  border: none;
+  background: transparent;
+  color: var(--ant-color-text-tertiary);
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.ant-btn-link:hover {
+  color: var(--ant-color-primary-hover);
+}
+
+.status-text {
+  font-size: 12.5px;
+  color: var(--ant-color-text-tertiary);
+}
+
+.status-text.ok {
+  color: var(--ant-color-success-text);
+  font-weight: 500;
+}
+
+.status-text.err {
+  color: var(--ant-color-error-text);
+  font-weight: 500;
+}
+
+/* Quick add presets */
+.quick-add {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.quick-add-label {
+  font-size: 12.5px;
+  color: var(--ant-color-text-tertiary);
+  font-weight: 500;
+  margin-right: 2px;
+}
+
+.preset-btn {
+  height: 30px;
+  padding: 0 11px;
+  font-size: 12.5px;
+  background: var(--ant-color-fill-alter);
+}
+
+/* Account list */
+.account-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.empty-accounts {
+  text-align: center;
+  padding: 28px 16px;
+  color: var(--ant-color-text-tertiary);
+  border: 1px dashed var(--ant-color-border-strong);
+  border-radius: var(--ant-border-radius);
+  font-size: 13px;
+}
+
+.account-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--ant-border-radius);
+  border: 1px solid var(--ant-color-border);
+  background: var(--ant-color-fill-alter);
+  transition: border-color 0.15s ease;
+}
+
+.account-row:hover {
+  border-color: var(--ant-color-primary-border);
+}
+
+.account-row.disabled {
+  opacity: 0.6;
+}
+
+.account-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.provider-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: var(--ant-border-radius-xs);
+  border: 1px solid transparent;
+  flex-shrink: 0;
+}
+
+.account-main {
+  min-width: 0;
+}
+
+.account-title {
+  font-weight: 600;
+  font-size: 13.5px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.account-sub {
+  font-size: 12px;
+  color: var(--ant-color-text-tertiary);
+  font-family: var(--ant-font-mono);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.account-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.mini-btn {
+  height: 28px;
+  padding: 0 10px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: var(--ant-border-radius-sm);
+  border: 1px solid var(--ant-color-border);
+  background: var(--ant-color-bg-container);
+  color: var(--ant-color-text-secondary);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.mini-btn:hover {
+  border-color: var(--ant-color-primary-hover);
+  color: var(--ant-color-primary-hover);
+}
+
+.mini-btn.danger:hover {
+  border-color: var(--ant-color-error);
+  color: var(--ant-color-error-text);
+  background: var(--ant-color-error-bg);
+}
+
+/* Inline Editor */
+.editor {
+  margin-top: 16px;
+  padding: 16px 18px;
+  border-radius: var(--ant-border-radius);
+  border: 1px solid var(--ant-color-primary-border);
+  background: var(--ant-color-bg-container);
+  box-shadow: var(--ant-shadow-card);
+}
+
+.editor-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.editor-header h3 {
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+  .field.span-2 {
+    grid-column: span 1;
+  }
+  .account-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MEVC 邮箱验证码聚合</title>
+  <script src="shared/theme-boot.js"></script>
+  <link rel="stylesheet" href="shared/antd-tokens.css" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="ant-header">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <rect x="2.5" y="4.5" width="19" height="15" rx="3" stroke="currentColor" stroke-width="2.1" />
+            <path d="M4 7l8 5.5L20 7" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title-row">
+            <h1>MEVC</h1>
+            <span class="ant-tag-mini">v2.0</span>
+          </div>
+          <span id="syncSubtitle" class="subtitle">准备就绪</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="liveWatchBtn" class="ant-btn ant-btn-sm watch-btn" title="开启后每 6 秒自动轮询新验证码">
+          <span class="status-dot"></span>
+          <span id="liveWatchText">等码</span>
+        </button>
+        <button id="themeToggleBtn" class="ant-btn ant-btn-icon" title="切换深浅色主题">
+          <svg id="themeIcon" width="14" height="14" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="2" />
+            <path d="M12 2.5v2.2M12 19.3v2.2M4.7 4.7l1.6 1.6M17.7 17.7l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.7 19.3l1.6-1.6M17.7 6.3l1.6-1.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
+        <button id="refreshBtn" class="ant-btn ant-btn-icon" title="强制刷新最新验证码">
+          <svg class="spin-target" width="14" height="14" viewBox="0 0 24 24" fill="none">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" />
+            <path d="M21 4v5h-5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+        <button id="settingsBtn" class="ant-btn ant-btn-icon" title="设置后端与邮箱账号">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" stroke="currentColor" stroke-width="1.8" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div id="errorBanner" class="ant-alert ant-alert-error hidden"></div>
+
+    <div id="toolbar" class="toolbar">
+      <div class="ant-input-affix">
+        <svg class="input-prefix" width="14" height="14" viewBox="0 0 24 24" fill="none">
+          <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" />
+          <path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+        <input id="searchInput" type="search" placeholder="搜索平台、发件人、主题或验证码…" autocomplete="off" />
+      </div>
+      <div id="filterPills" class="ant-tabs-pills" role="tablist"></div>
+    </div>
+
+    <main id="content" class="content">
+      <div id="codeList" class="code-list"></div>
+      <div id="emptyState" class="empty-state hidden"></div>
+    </main>
+
+    <footer class="ant-footer">
+      <div id="accountStatusStrip" class="status-strip"></div>
+      <div class="footer-actions">
+        <button id="clearExpiredBtn" class="ant-btn-link" title="移除已过期的历史记录">清过期</button>
+        <span class="divider"></span>
+        <button id="clearAllBtn" class="ant-btn-link danger" title="清空全部验证码记录">清空</button>
+      </div>
+    </footer>
+
+    <div id="toast" class="ant-message hidden" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="shared/providers.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

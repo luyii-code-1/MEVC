@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "mevc-backend",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "vars": {
+    "ALLOWED_ORIGIN": "*",
+    "HOT_CACHE_TTL_MS": "8000"
+  }
+  // Set secrets via CLI (never commit them):
+  //   npx wrangler secret put API_SECRET
+  //   npx wrangler secret put MAIL_ACCOUNTS_JSON   # optional
+}
